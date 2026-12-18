@@ -53,30 +53,65 @@ export default function Home() {
 
       {/* ENCABEZADO */}
       <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
 
-          <a href="#inicio" className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 text-lg font-black text-white shadow-lg shadow-blue-200">
-              AND
-            </div>
+          {/* IDENTIDAD VISUAL AND */}
+          <a
+            href="#inicio"
+            className="flex shrink-0 items-center gap-3"
+          >
+            <img
+              src="/logo-and-simbolo.webp"
+              alt="Símbolo AND"
+              className="h-14 w-14 object-contain md:h-[76px] md:w-[76px]"
+            />
 
-            <div>
-              <p className="text-sm font-black leading-tight tracking-tight text-blue-950 md:text-base">
-                ACTUALIZACIÓN Y NIVELACIÓN
-              </p>
-              <p className="text-xs font-bold tracking-[0.3em] text-blue-600">
-                DOCENTE
-              </p>
-            </div>
+            <span
+              className="text-lg font-bold leading-tight text-blue-800 md:text-2xl"
+              style={{
+                fontFamily: '"Lucida Handwriting", cursive',
+              }}
+            >
+              Actualización y
+              <br />
+              Nivelación Docente
+            </span>
           </a>
 
-          <nav className="hidden items-center gap-7 text-sm font-bold text-slate-600 md:flex">
-            <a href="#inicio" className="transition hover:text-blue-600">Inicio</a>
-            <a href="#concursos" className="transition hover:text-blue-600">Concursos</a>
-            <a href="#beneficios" className="transition hover:text-blue-600">Beneficios</a>
-            <a href="/simuladores" className="transition hover:text-blue-600">Simuladores</a>
+          {/* MENÚ DE NAVEGACIÓN: EFECTO MODERNO */}
+          <nav className="hidden items-center gap-2 rounded-full border border-blue-100 bg-gradient-to-r from-blue-50 via-indigo-50 to-cyan-50 p-2 shadow-lg shadow-blue-100/60 md:flex">
+
+            <a
+              href="#inicio"
+              className="rounded-full border border-transparent bg-white/80 px-4 py-3 text-sm font-black text-blue-800 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-blue-600 hover:text-white hover:shadow-lg"
+            >
+              Inicio
+            </a>
+
+            <a
+              href="#concursos"
+              className="rounded-full border border-transparent bg-white/80 px-4 py-3 text-sm font-black text-indigo-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:bg-indigo-600 hover:text-white hover:shadow-lg"
+            >
+              Concursos
+            </a>
+
+            <a
+              href="#beneficios"
+              className="rounded-full border border-transparent bg-white/80 px-4 py-3 text-sm font-black text-cyan-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-200 hover:bg-cyan-600 hover:text-white hover:shadow-lg"
+            >
+              Beneficios
+            </a>
+
+            <a
+              href="/simuladores"
+              className="rounded-full border border-transparent bg-white/80 px-4 py-3 text-sm font-black text-violet-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:bg-violet-600 hover:text-white hover:shadow-lg"
+            >
+              Simuladores
+            </a>
+
           </nav>
 
+          {/* BOTÓN COMENZAR */}
           <a
             href="/simuladores"
             className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700"
@@ -86,23 +121,24 @@ export default function Home() {
         </div>
       </header>
 
-      {/* PORTADA PRINCIPAL */}
+      {/* PORTADA PRINCIPAL: FONDO MÁS CLARO */}
       <section
         id="inicio"
         className="relative bg-cover bg-center"
         style={{
-          backgroundImage: "url('/fondo-and.png')",
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.38), rgba(255,255,255,0.38)), url('/fondo-and-nuevo.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
         }}
       >
 
-        {/* Decoración de fondo */}
+        {/* DECORACIÓN DE FONDO */}
         <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-purple-200/10 blur-3xl" />
         <div className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-cyan-200/10 blur-3xl" />
 
-        {/* CONTENEDOR PRINCIPAL DE LA PORTADA */}
+        {/* CONTENEDOR PRINCIPAL */}
         <div className="relative mx-auto min-h-[760px] max-w-7xl px-6 pb-8 pt-16 md:min-h-[720px] md:pt-20">
 
           {/* PRESENTACIÓN PRINCIPAL A LA IZQUIERDA */}
@@ -150,11 +186,9 @@ export default function Home() {
           {/* PANEL DE BIENVENIDA: ESQUINA INFERIOR DERECHA */}
           <div className="relative z-20 mx-auto mt-10 w-full max-w-xs md:absolute md:bottom-6 md:right-6 md:mt-0 md:mx-0 md:w-[290px]">
 
-            {/* Decoraciones pequeñas */}
             <div className="absolute -right-2 -top-2 h-10 w-10 rotate-12 rounded-xl bg-amber-200/70" />
             <div className="absolute -bottom-2 -left-2 h-10 w-10 -rotate-12 rounded-xl bg-cyan-200/70" />
 
-            {/* TARJETA DE BIENVENIDA */}
             <div className="relative rounded-2xl border border-white/80 bg-white/80 p-4 shadow-xl shadow-blue-950/20 backdrop-blur-sm">
 
               <div className="flex items-center justify-between gap-2">
@@ -177,7 +211,6 @@ export default function Home() {
                 Un espacio para fortalecer tus conocimientos y avanzar hacia tus objetivos profesionales.
               </p>
 
-              {/* OPCIONES DEL PANEL */}
               <div className="mt-3 space-y-2">
 
                 <a
@@ -242,7 +275,6 @@ export default function Home() {
 
               </div>
 
-              {/* MENSAJE FINAL */}
               <div className="mt-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 p-3 text-center text-white">
                 <p className="text-xs font-bold">
                   ¡Tu crecimiento profesional comienza aquí!
@@ -313,7 +345,7 @@ export default function Home() {
       </section>
 
       {/* BENEFICIOS */}
-      <section id="beneficios" className="bg-gradient-to-br from-blue-50 to-purple-50 px-6 py-24">
+      <section className="bg-gradient-to-br from-blue-50 to-purple-50 px-6 py-24">
         <div className="mx-auto max-w-7xl">
 
           <div className="text-center">
