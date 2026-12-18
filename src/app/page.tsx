@@ -78,7 +78,7 @@ export default function Home() {
             </span>
           </a>
 
-          {/* MENÚ DE NAVEGACIÓN: EFECTO MODERNO */}
+          {/* MENÚ DE NAVEGACIÓN */}
           <nav className="hidden items-center gap-2 rounded-full border border-blue-100 bg-gradient-to-r from-blue-50 via-indigo-50 to-cyan-50 p-2 shadow-lg shadow-blue-100/60 md:flex">
 
             <a
@@ -96,13 +96,6 @@ export default function Home() {
             </a>
 
             <a
-              href="#beneficios"
-              className="rounded-full border border-transparent bg-white/80 px-4 py-3 text-sm font-black text-cyan-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-200 hover:bg-cyan-600 hover:text-white hover:shadow-lg"
-            >
-              Beneficios
-            </a>
-
-            <a
               href="/simuladores"
               className="rounded-full border border-transparent bg-white/80 px-4 py-3 text-sm font-black text-violet-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:bg-violet-600 hover:text-white hover:shadow-lg"
             >
@@ -111,13 +104,24 @@ export default function Home() {
 
           </nav>
 
-          {/* BOTÓN COMENZAR */}
-          <a
-            href="/simuladores"
-            className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700"
-          >
-            Comenzar →
-          </a>
+          {/* ACCESO DE ESTUDIANTES */}
+          <div className="flex shrink-0 items-center gap-2">
+
+            <a
+              href="/iniciar-sesion"
+              className="rounded-xl border-2 border-blue-600 px-3 py-3 text-xs font-bold text-blue-700 transition hover:-translate-y-0.5 hover:bg-blue-50 md:px-5 md:text-sm"
+            >
+              Iniciar sesión
+            </a>
+
+            <a
+              href="/registro"
+              className="rounded-xl bg-blue-600 px-3 py-3 text-xs font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700 md:px-5 md:text-sm"
+            >
+              Regístrate
+            </a>
+
+          </div>
         </div>
       </header>
 
@@ -345,7 +349,7 @@ export default function Home() {
       </section>
 
       {/* BENEFICIOS */}
-      <section className="bg-gradient-to-br from-blue-50 to-purple-50 px-6 py-24">
+      <section id="beneficios" className="bg-gradient-to-br from-blue-50 to-purple-50 px-6 py-24">
         <div className="mx-auto max-w-7xl">
 
           <div className="text-center">

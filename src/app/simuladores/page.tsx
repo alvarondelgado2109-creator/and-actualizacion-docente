@@ -1,272 +1,490 @@
 
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
-const questions = [
-  {
-    question: "¿Cuál es el principal propósito de la evaluación formativa?",
-    options: [
-      "Asignar una calificación final al estudiante.",
-      "Identificar dificultades y retroalimentar el aprendizaje.",
-      "Comparar el rendimiento entre estudiantes.",
-      "Determinar quiénes deben repetir el grado.",
-    ],
-    correct: 1,
-    explanation:
-      "La evaluación formativa permite recoger evidencias, identificar avances y dificultades, y brindar retroalimentación para mejorar los aprendizajes.",
-  },
-  {
-    question: "¿Qué elemento es fundamental en una competencia?",
-    options: [
-      "La memorización de conceptos.",
-      "La repetición de procedimientos.",
-      "La combinación de capacidades para resolver situaciones.",
-      "La obtención de una nota aprobatoria.",
-    ],
-    correct: 2,
-    explanation:
-      "Una competencia implica combinar capacidades para lograr un propósito y actuar de manera pertinente ante una situación.",
-  },
-  {
-    question: "¿Qué caracteriza a una situación significativa de aprendizaje?",
-    options: [
-      "Presenta un contexto que plantea un desafío para aprender.",
-      "Consiste únicamente en copiar información.",
-      "Evita relacionar los aprendizajes con la realidad.",
-      "Se centra exclusivamente en una calificación.",
-    ],
-    correct: 0,
-    explanation:
-      "Una situación significativa plantea un contexto y un reto que movilizan los aprendizajes de los estudiantes.",
-  },
-  {
-    question: "¿Qué permite la retroalimentación efectiva?",
-    options: [
-      "Señalar solamente los errores.",
-      "Reemplazar la evaluación.",
-      "Informar únicamente la nota obtenida.",
-      "Orientar al estudiante para mejorar su desempeño.",
-    ],
-    correct: 3,
-    explanation:
-      "La retroalimentación brinda información útil para reconocer logros, comprender dificultades y mejorar el desempeño.",
-  },
-  {
-    question: "¿Qué significa atender la diversidad en el aula?",
-    options: [
-      "Enseñar de una sola manera a todos.",
-      "Reconocer las características y necesidades de los estudiantes.",
-      "Separar a los estudiantes por sus calificaciones.",
-      "Utilizar siempre las mismas actividades.",
-    ],
-    correct: 1,
-    explanation:
-      "Atender la diversidad implica reconocer las diferencias y ofrecer oportunidades de aprendizaje pertinentes para todos.",
-  },
+const especialidades = [
+  "Comunicación",
+  "Matemática",
+  "Ciencia y Tecnología",
+  "Ciencias Sociales",
+  "Desarrollo Personal, Ciudadanía y Cívica",
+  "Educación Física",
+  "Arte y Cultura",
+  "Educación Religiosa",
+  "Inglés",
+  "Educación para el Trabajo",
 ];
 
-export default function SimuladoresPage() {
-  const [started, setStarted] = useState(false);
-  const [current, setCurrent] = useState(0);
-  const [answers, setAnswers] = useState<number[]>([]);
-  const [finished, setFinished] = useState(false);
+const anios = Array.from({ length: 12 }, (_, i) =>
+  String(2026 - i)
+);
 
-  const selected = answers[current];
+export default function SeleccionSimulador() {
+  const router = useRouter();
 
-  const score = questions.reduce(
-    (total, question, index) =>
-      total + (answers[index] === question.correct ? 1 : 0),
-    0
+  const [concurso, setConcurso] = useState("");
+  const [modalidad, setModalidad] = useState("");
+  const [nivel, setNivel] = useState("");
+  const [especialidad, setEspecialidad] = useState("");
+  const [anio, setAnio] = useState("");
+  const [mensaje, setMensaje] = useState("");
+
+  const especialidadHabilitada =
+    nivel === "Educación Secundaria";
+
+  const seleccionCompleta = Boolean(
+    concurso &&
+    modalidad &&
+    nivel &&
+    anio &&
+    (!especialidadHabilitada || especialidad)
   );
 
-  function chooseAnswer(option: number) {
-    if (selected !== undefined) return;
+  const campo =
+    "w-full appearance-none rounded-xl border border-slate-200 bg-white/90 px-5 py-4 pr-12 text-sm font-medium text-slate-700 outline-none transition-all duration-200 hover:border-[#12B8B0] focus:border-[#12B8B0] focus:bg-white focus:ring-4 focus:ring-[#12B8B0]/15 disabled:cursor-not-allowed disabled:bg-slate-100/80 disabled:text-slate-400";
 
-    const updated = [...answers];
-    updated[current] = option;
-    setAnswers(updated);
-  }
+  const etiqueta =
+    "mb-3 block text-sm font-bold text-[#12345A]";
 
-  function nextQuestion() {
-    if (current === questions.length - 1) {
-      setFinished(true);
-    } else {
-      setCurrent(current + 1);
+  function iniciarSimulacro() {
+    setMensaje("");
+
+    if (!concurso || !modalidad || !nivel || !anio) {
+      setMensaje("Completa todos los campos obligatorios.");
+      return;
     }
+
+    if (especialidadHabilitada && !especialidad) {
+      setMensaje("Selecciona una especialidad.");
+      return;
+    }
+
+    const configuracionValida =
+      modalidad === "EBR" &&
+      nivel === "Educación Secundaria" &&
+      especialidad === "Matemática";
+
+    if (
+      configuracionValida &&
+      concurso === "Nombramiento Docente" &&
+      anio === "2022"
+    ) {
+      router.push("/simuladores/nombramiento");
+      return;
+    }
+
+    if (
+      configuracionValida &&
+      concurso === "Ascenso de Escala" &&
+      anio === "2025"
+    ) {
+      router.push("/ascenso/simulacro");
+      return;
+    }
+
+    setMensaje(
+      "El banco de preguntas de esta selección todavía no está disponible."
+    );
   }
 
-  function restart() {
-    setStarted(false);
-    setCurrent(0);
-    setAnswers([]);
-    setFinished(false);
-  }
+  const resumen = [
+    { numero: "01", nombre: "Concurso", valor: concurso },
+    { numero: "02", nombre: "Modalidad", valor: modalidad },
+    { numero: "03", nombre: "Nivel educativo", valor: nivel },
+    {
+      numero: "04",
+      nombre: "Especialidad",
+      valor: especialidadHabilitada
+        ? especialidad
+        : "No aplica",
+    },
+    { numero: "05", nombre: "Año", valor: anio },
+  ];
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-800">
-      <header className="bg-white border-b">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-          <a href="/" className="text-2xl font-black text-blue-700">
-            AND<span className="text-teal-500">.</span>
-          </a>
-          <span className="text-sm font-semibold text-slate-500">
-            SIMULADORES
-          </span>
-        </div>
-      </header>
+    <main className="relative min-h-screen overflow-hidden bg-slate-900 px-4 py-8 md:px-8 md:py-12">
 
-      <section className="bg-gradient-to-r from-blue-700 via-indigo-600 to-violet-600 text-white">
-        <div className="max-w-6xl mx-auto px-6 py-16">
-          <span className="bg-white/20 px-4 py-2 rounded-full text-sm">
-            Tu preparación comienza aquí
-          </span>
-          <h1 className="text-4xl md:text-5xl font-black mt-6">
-            Simuladores AND
-          </h1>
-          <p className="mt-4 max-w-2xl text-blue-100 text-lg">
-            Practica, evalúa tus conocimientos y fortalece tu preparación
-            para los concursos docentes.
-          </p>
-        </div>
-      </section>
+      {/* FONDO ORIGINAL: NO MODIFICAR */}
+      <div className="absolute inset-0">
+        <Image
+          src="/fondo-and-nuevo.webp"
+          alt="Fondo original de AND"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+      </div>
 
-      <section className="max-w-4xl mx-auto px-6 py-12">
-        {!started ? (
-          <div className="bg-white rounded-3xl shadow-lg p-8 border border-slate-100">
-            <div className="text-5xl mb-5">🎓</div>
-            <h2 className="text-2xl font-bold">
-              Simulacro de preparación docente
-            </h2>
-            <p className="text-slate-500 mt-3">
-              Demuestra tus conocimientos con este primer simulacro de ejemplo.
-            </p>
+      {/* CONTENIDO */}
+      <div className="relative z-10 mx-auto max-w-6xl">
 
-            <div className="grid grid-cols-2 gap-4 mt-8">
-              <div className="bg-blue-50 rounded-2xl p-4">
-                <p className="text-blue-700 font-bold text-2xl">
-                  {questions.length}
-                </p>
-                <p className="text-sm text-slate-600">Preguntas</p>
-              </div>
-              <div className="bg-teal-50 rounded-2xl p-4">
-                <p className="text-teal-700 font-bold text-2xl">100%</p>
-                <p className="text-sm text-slate-600">
-                  Corrección automática
-                </p>
-              </div>
-            </div>
+        {/* ENCABEZADO */}
+        <header className="mb-9 text-center">
 
-            <button
-              onClick={() => setStarted(true)}
-              className="mt-8 w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 rounded-xl transition"
-            >
-              Comenzar simulacro →
-            </button>
+          <div className="mx-auto mb-6 inline-flex rounded-2xl border border-white/70 bg-white/85 p-3 shadow-xl backdrop-blur-md">
+            <Image
+              src="/logo-and.webp"
+              alt="Logo AND"
+              width={220}
+              height={110}
+              priority
+              className="h-auto w-48 object-contain"
+            />
           </div>
-        ) : finished ? (
-          <div className="bg-white rounded-3xl shadow-lg p-8 text-center">
-            <div className="text-6xl mb-4">🏆</div>
-            <h2 className="text-3xl font-black">¡Simulacro finalizado!</h2>
-            <p className="text-slate-500 mt-3">Este es tu resultado:</p>
-            <p className="text-6xl font-black text-blue-700 my-6">
-              {score}/{questions.length}
-            </p>
-            <p className="text-lg font-semibold">
-              {Math.round((score / questions.length) * 100)}% de respuestas correctas
-            </p>
 
-            <div className="text-left mt-8 space-y-4">
-              {questions.map((question, index) => (
-                <div key={index} className="bg-slate-50 rounded-xl p-4">
-                  <p className="font-bold">
-                    {index + 1}. {question.question}
-                  </p>
-                  <p className="text-sm mt-2">
-                    Tu respuesta: {question.options[answers[index]]}
-                  </p>
-                  <p className="text-sm text-teal-700 mt-1">
-                    Respuesta correcta: {question.options[question.correct]}
-                  </p>
-                  <p className="text-sm text-slate-600 mt-2">
-                    {question.explanation}
+          <div className="mb-4 flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-[#12B8B0]" />
+            <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-white drop-shadow-md">
+              Actualización y Nivelación Docente
+            </p>
+            <span className="h-px w-10 bg-[#12B8B0]" />
+          </div>
+
+          <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-white drop-shadow-lg md:text-6xl">
+            Prepárate para
+            <span className="mt-1 block font-normal italic text-[#75E2DB]">
+              alcanzar tus metas
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white drop-shadow-md md:text-base">
+            Fortalece tus conocimientos y prepárate para
+            afrontar con éxito los concursos de evaluación docente.
+          </p>
+
+        </header>
+
+        {/* PANEL PRINCIPAL */}
+        <section className="overflow-hidden rounded-3xl border border-white/70 bg-white/90 shadow-2xl shadow-slate-950/25 backdrop-blur-xl">
+
+          {/* CABECERA DEL PANEL */}
+          <div className="border-b border-[#D9EEEE] bg-[#F3FBFA]/85 px-6 py-7 md:px-10">
+
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#12B8B0]" />
+                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#128F8B]">
+                    Plataforma de simulacros
                   </p>
                 </div>
-              ))}
-            </div>
 
-            <button
-              onClick={restart}
-              className="mt-8 w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 rounded-xl"
-            >
-              Volver a intentar
-            </button>
+                <h2 className="font-serif text-3xl font-bold text-[#12345A] md:text-4xl">
+                  Configura tu evaluación
+                </h2>
+
+                <p className="mt-2 text-sm text-slate-500">
+                  Personaliza tu simulacro seleccionando los siguientes datos.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 self-start rounded-xl border border-[#CDEBE8] bg-white/80 px-5 py-4 md:self-center">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E0F7F4] text-2xl text-[#128F8B]">
+                  ✓
+                </div>
+                <div>
+                  <p className="text-sm font-extrabold text-[#12345A]">
+                    AND
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Preparación docente
+                  </p>
+                </div>
+              </div>
+
+            </div>
           </div>
-        ) : (
-          <div className="bg-white rounded-3xl shadow-lg p-8">
-            <div className="flex justify-between text-sm font-bold mb-3">
-              <span>Pregunta {current + 1} de {questions.length}</span>
-              <span className="text-blue-700">
-                {Math.round(((current + 1) / questions.length) * 100)}%
-              </span>
+
+          <div className="p-6 md:p-10">
+
+            {/* INTRODUCCIÓN */}
+            <div className="mb-8 flex items-start gap-4">
+              <div className="h-12 w-1.5 shrink-0 rounded-full bg-[#12B8B0]" />
+              <div>
+                <h3 className="text-lg font-extrabold text-[#12345A]">
+                  Datos del examen
+                </h3>
+                <p className="mt-1 text-sm text-slate-500">
+                  Completa cada campo para configurar tu evaluación.
+                </p>
+              </div>
             </div>
 
-            <div className="w-full bg-slate-100 rounded-full h-3 mb-8">
-              <div
-                className="bg-gradient-to-r from-blue-600 to-teal-400 h-3 rounded-full transition-all"
-                style={{
-                  width: `${((current + 1) / questions.length) * 100}%`,
-                }}
-              />
-            </div>
+            {/* FORMULARIO */}
+            <div className="grid gap-x-8 gap-y-8 md:grid-cols-2">
 
-            <h2 className="text-xl md:text-2xl font-bold leading-relaxed">
-              {questions[current].question}
-            </h2>
+              {/* CONCURSO */}
+              <div>
+                <label className={etiqueta}>
+                  <span className="mr-2 text-[#12B8B0]">01.</span>
+                  Concurso
+                </label>
 
-            <div className="space-y-3 mt-8">
-              {questions[current].options.map((option, index) => (
-                <button
-                  key={index}
-                  onClick={() => chooseAnswer(index)}
-                  className={`w-full text-left border-2 rounded-xl p-4 transition ${
-                    selected === index
-                      ? "border-blue-600 bg-blue-50 text-blue-800"
-                      : "border-slate-200 hover:border-teal-400 hover:bg-teal-50"
-                  }`}
-                >
-                  <span className="font-bold mr-3">
-                    {String.fromCharCode(65 + index)}.
+                <div className="relative">
+                  <select
+                    className={campo}
+                    value={concurso}
+                    onChange={(e) => {
+                      setConcurso(e.target.value);
+                      setAnio("");
+                      setMensaje("");
+                    }}
+                  >
+                    <option value="">Selecciona un concurso</option>
+                    <option value="Nombramiento Docente">
+                      Nombramiento Docente
+                    </option>
+                    <option value="Ascenso de Escala">
+                      Ascenso de Escala
+                    </option>
+                  </select>
+                  <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[#128F8B]">
+                    ▾
                   </span>
-                  {option}
-                </button>
-              ))}
+                </div>
+
+                <p className="mt-2 text-xs text-slate-500">
+                  Elige tu proceso de evaluación.
+                </p>
+              </div>
+
+              {/* MODALIDAD */}
+              <div>
+                <label className={etiqueta}>
+                  <span className="mr-2 text-[#12B8B0]">02.</span>
+                  Modalidad
+                </label>
+
+                <div className="relative">
+                  <select
+                    className={campo}
+                    value={modalidad}
+                    onChange={(e) => {
+                      setModalidad(e.target.value);
+                      setAnio("");
+                      setMensaje("");
+                    }}
+                  >
+                    <option value="">Selecciona una modalidad</option>
+                    <option value="EBR">
+                      Educación Básica Regular (EBR)
+                    </option>
+                    <option value="EBA">
+                      Educación Básica Alternativa (EBA)
+                    </option>
+                    <option value="EBE">
+                      Educación Básica Especial (EBE)
+                    </option>
+                  </select>
+                  <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[#128F8B]">
+                    ▾
+                  </span>
+                </div>
+
+                <p className="mt-2 text-xs text-slate-500">
+                  Selecciona tu modalidad educativa.
+                </p>
+              </div>
+
+              {/* NIVEL */}
+              <div>
+                <label className={etiqueta}>
+                  <span className="mr-2 text-[#12B8B0]">03.</span>
+                  Nivel educativo
+                </label>
+
+                <div className="relative">
+                  <select
+                    className={campo}
+                    value={nivel}
+                    onChange={(e) => {
+                      setNivel(e.target.value);
+                      setEspecialidad("");
+                      setAnio("");
+                      setMensaje("");
+                    }}
+                  >
+                    <option value="">Selecciona un nivel</option>
+                    <option value="Educación Inicial">
+                      Educación Inicial
+                    </option>
+                    <option value="Educación Primaria">
+                      Educación Primaria
+                    </option>
+                    <option value="Educación Secundaria">
+                      Educación Secundaria
+                    </option>
+                  </select>
+                  <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[#128F8B]">
+                    ▾
+                  </span>
+                </div>
+
+                <p className="mt-2 text-xs text-slate-500">
+                  Indica el nivel al que postulas.
+                </p>
+              </div>
+
+              {/* ESPECIALIDAD */}
+              <div>
+                <label className={etiqueta}>
+                  <span className="mr-2 text-[#12B8B0]">04.</span>
+                  Especialidad
+                </label>
+
+                <div className="relative">
+                  <select
+                    className={campo}
+                    value={especialidad}
+                    disabled={!especialidadHabilitada}
+                    onChange={(e) => {
+                      setEspecialidad(e.target.value);
+                      setAnio("");
+                      setMensaje("");
+                    }}
+                  >
+                    <option value="">
+                      {especialidadHabilitada
+                        ? "Selecciona una especialidad"
+                        : "Disponible para Secundaria"}
+                    </option>
+
+                    {especialidades.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[#128F8B]">
+                    ▾
+                  </span>
+                </div>
+
+                <p className="mt-2 text-xs text-slate-500">
+                  {especialidadHabilitada
+                    ? "Selecciona tu especialidad profesional."
+                    : "Se habilita al elegir Educación Secundaria."}
+                </p>
+              </div>
+
+              {/* AÑO */}
+              <div className="md:col-span-2">
+                <label className={etiqueta}>
+                  <span className="mr-2 text-[#12B8B0]">05.</span>
+                  Año del examen
+                </label>
+
+                <div className="relative">
+                  <select
+                    className={campo}
+                    value={anio}
+                    onChange={(e) => {
+                      setAnio(e.target.value);
+                      setMensaje("");
+                    }}
+                  >
+                    <option value="">Selecciona el año del examen</option>
+
+                    {anios.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[#128F8B]">
+                    ▾
+                  </span>
+                </div>
+
+                <p className="mt-2 text-xs text-slate-500">
+                  Años disponibles para seleccionar: 2015 al 2026.
+                </p>
+              </div>
+
             </div>
 
-            {selected !== undefined && (
-              <div className="mt-6 bg-blue-50 rounded-xl p-4 text-sm text-blue-900">
-                {selected === questions[current].correct
-                  ? "¡Muy bien! Respuesta correcta."
-                  : "Respuesta incorrecta. Revisa la explicación al finalizar."}
+            {/* RESUMEN */}
+            <div className="mt-10 rounded-2xl border border-[#D5EBE9] bg-[#F3FBFA]/85 p-6">
+
+              <div className="mb-6 flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#128F8B]">
+                    Vista previa
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-bold text-[#12345A]">
+                    Resumen de tu selección
+                  </h3>
+                </div>
+
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#DDF5F1] text-2xl font-bold text-[#128F8B]">
+                  ✓
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {resumen.map((item) => (
+                  <div
+                    key={item.numero}
+                    className="rounded-xl border border-[#E0EEEE] bg-white/90 p-4 transition-all hover:border-[#12B8B0]"
+                  >
+                    <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                      {item.numero} · {item.nombre}
+                    </p>
+                    <p className="mt-2 break-words text-sm font-bold text-[#12345A]">
+                      {item.valor || "Pendiente"}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+
+            {/* MENSAJE */}
+            {mensaje && (
+              <div
+                role="alert"
+                className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm font-semibold text-amber-800"
+              >
+                ⚠️ {mensaje}
               </div>
             )}
 
-            <button
-              onClick={nextQuestion}
-              disabled={selected === undefined}
-              className="mt-8 w-full bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl transition"
-            >
-              {current === questions.length - 1
-                ? "Finalizar simulacro"
-                : "Siguiente pregunta →"}
-            </button>
-          </div>
-        )}
-      </section>
+            {/* BOTÓN DE INICIO */}
+            <div className="mt-9">
+              <button
+                type="button"
+                onClick={iniciarSimulacro}
+                disabled={!seleccionCompleta}
+                className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#12345A] px-6 py-5 text-sm font-extrabold uppercase tracking-widest text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#174B75] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 md:text-base"
+              >
+                <span>Iniciar simulacro</span>
+                <span className="text-xl text-[#75E2DB] transition-transform duration-300 group-hover:translate-x-2">
+                  →
+                </span>
+              </button>
+            </div>
 
-      <footer className="text-center py-8 text-sm text-slate-500">
-        © 2026 AND – Actualización y Nivelación Docente
-      </footer>
+            {/* PIE DEL PANEL */}
+            <p className="mt-7 text-center text-xs leading-6 text-slate-500">
+              AND · Actualización y Nivelación Docente
+              <br />
+              Preparación, conocimiento y superación profesional.
+            </p>
+
+          </div>
+        </section>
+
+        {/* PIE DE PÁGINA */}
+        <footer className="mt-7 text-center text-xs font-semibold tracking-wider text-white drop-shadow-md">
+          © 2026 AND · Plataforma de preparación docente
+        </footer>
+
+      </div>
     </main>
   );
 }
